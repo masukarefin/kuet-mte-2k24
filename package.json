@@ -1,0 +1,9 @@
+{
+  "name": "kuet-mte-2k24",
+  "version": "2.9.0",
+  "private": true,
+  "description": "KUET MTE 2k24 Student Portal",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

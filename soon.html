@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <title>Coming Soon... — KUET MTE 2k24</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://i.imgur.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#05070E',
+            surface: '#0B101D',
+            cyber: '#00F5D4',
+            violet: '#7B61FF',
+            emeraldPulse: '#14F195',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-page="soon" class="min-h-screen flex flex-col cyber-grid-bg selection:bg-cyber/25 selection:text-cyber">
+  <div class="fixed -top-40 -left-40 w-96 h-96 rounded-full bg-cyber/10 blur-[120px] pointer-events-none z-0"></div>
+  <div class="fixed top-1/3 -right-40 w-96 h-96 rounded-full bg-violet/10 blur-[120px] pointer-events-none z-0"></div>
+  <canvas id="bg-mesh" class="fixed inset-0 pointer-events-none z-0 opacity-55"></canvas>
+  <div class="relative z-30 bg-[#070B16]/95 border-b border-cyber/20 overflow-hidden py-1.5 text-xs font-mono">
+    <div class="ticker-track flex items-center gap-8 text-slate-300 px-4">
+      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emeraldPulse animate-pulse"></span> <span class="text-cyber font-semibold">MTE-24 MAINNET</span> ONLINE</span>
+      <span>BATCH_GENESIS: <span class="text-white">2024</span></span>
+      <span>ACTIVE_NODES: <span class="text-emeraldPulse">30 / 30</span></span>
+      <span>DEPARTMENT: <span class="text-cyber">MECHATRONICS ENGINEERING</span></span>
+      <span>CAMPUS: <span class="text-white">KUET, KHULNA</span></span>
+      <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emeraldPulse animate-pulse"></span> <span class="text-cyber font-semibold">MTE-24 MAINNET</span> ONLINE</span>
+      <span>BATCH_GENESIS: <span class="text-white">2024</span></span>
+      <span>ACTIVE_NODES: <span class="text-emeraldPulse">30 / 30</span></span>
+      <span>DEPARTMENT: <span class="text-cyber">MECHATRONICS ENGINEERING</span></span>
+      <span>CAMPUS: <span class="text-white">KUET, KHULNA</span></span>
+    </div>
+  </div>
+  <header class="sticky top-0 z-30 backdrop-blur-xl bg-[#05070E]/85 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyber/25 to-violet/30 border border-cyber/40 flex items-center justify-center shadow-[0_0_15px_rgba(0,245,212,0.2)] group-hover:scale-105 transition">
+          <i data-lucide="cpu" class="w-5 h-5 text-cyber"></i>
+        </div>
+        <div>
+          <span class="font-display font-bold tracking-tight text-white text-base sm:text-lg">KUET MTE 2k24</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-800">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white"><i data-lucide="home" class="w-4 h-4"></i> Home</a>
+<a href="squad.html" class="px-3 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white"><i data-lucide="users" class="w-4 h-4"></i> Mates of MTE</a>
+<a href="sys-log.html" class="px-3 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white"><i data-lucide="terminal" class="w-4 h-4"></i> SYS_LOG</a>
+<a href="campus.html" class="px-3 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap text-slate-400 hover:text-white"><i data-lucide="camera" class="w-4 h-4"></i> Campus</a>
+<a href="soon.html" class="px-3 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap bg-cyber/15 text-cyber border border-cyber/35 shadow-[0_0_12px_rgba(0,245,212,0.15)]"><i data-lucide="sparkles" class="w-4 h-4"></i> Coming Soon...</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="open-chain-modal" type="button" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-cyber/30 hover:border-cyber text-xs font-mono text-cyber transition shadow-[0_0_12px_rgba(0,245,212,0.12)]">
+          <span class="w-2 h-2 rounded-full bg-emeraldPulse animate-pulse"></span>
+          <span>NODE: 0x2431</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyber">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-[#070B16]/95 px-4 py-3 space-y-1.5">
+      <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Home</a>
+<a href="squad.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Mates of MTE</a>
+<a href="sys-log.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300">SYS_LOG</a>
+<a href="campus.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-300">Campus</a>
+<a href="soon.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-cyber bg-cyber/10">Coming Soon...</a>
+    </div>
+  </header>
+  <main id="app-view" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"></main>
+  <footer class="relative z-10 border-t border-slate-800/80 bg-[#05070E]/90 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-cyber"></span>
+        <span>Designed for the students of <strong class="text-white font-medium">KUET MTE 2k24</strong>.</span>
+      </div>
+      <div class="text-xs font-mono text-slate-400">
+        All copyright claimed by <span class="text-cyber font-semibold">KUET MTE 2k24</span>.
+      </div>
+    </div>
+  </footer>
+
+  <div id="student-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-cyber/30 relative">
+      <button id="close-student-modal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800/80 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="student-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="chain-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 border border-violet/40 relative">
+      <button id="close-chain-modal" type="button" aria-label="Close" class="absolute top-4 right-4 p-1.5 rounded-lg bg-slate-800/80 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-violet/20 border border-violet/40 flex items-center justify-center text-violet">
+          <i data-lucide="blocks" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-white text-lg">MTE-24 Network Status</h3>
+          <p class="text-xs font-mono text-slate-400">CHAIN_ID: 2431 // KUET_MECHATRONICS</p>
+        </div>
+      </div>
+      <div class="space-y-2.5 text-sm font-mono bg-slate-950/70 p-4 rounded-xl border border-slate-800">
+        <div class="flex justify-between"><span class="text-slate-400">Total Batch Nodes:</span><span class="text-white">30</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Photo Verified:</span><span class="text-emeraldPulse">26</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Photo Placeholder:</span><span class="text-amber-400">4</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Portal Pages:</span><span class="text-cyber">5</span></div>
+      </div>
+      <p class="text-xs text-slate-400 mt-4 leading-relaxed">
+        Edit <code class="text-cyber">assets/data.js</code> in the repository to add new Campus event photos or SYS_LOG entries anytime.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyber/50 text-cyber text-xs font-mono shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toast-msg">Copied</span>
+  </div>
+  <script src="./assets/data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
