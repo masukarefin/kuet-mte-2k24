@@ -31,6 +31,24 @@ const CAMPUS_EVENTS = [
     "title": "Everyday Campus Life",
     "description": "Rushing to 8:00 AM lectures, surviving CTs and term finals, and endless adda sessions with batchmates around campus.",
     "image": "https://i.imgur.com/851CXEk.jpeg",
+    "pinned": true
+  },
+  {
+    "title": "Colors of KUET Day",
+    "description": "Late-night paint splatters, chaotic teamwork, and bringing the campus roads to life with vibrant alpona for KUET University Day 2026.",
+    "image": "https://i.imgur.com/H2ljoxg.jpeg",
+    "pinned": false
+  },
+  {
+    "title": "Into the Mangroves",
+    "description": "Trading lecture halls for river breezes and deep green trails during the MTE 2k24 Sundarban tour.",
+    "image": "https://i.imgur.com/th4k7yd.jpeg",
+    "pinned": false
+  },
+  {
+    "title": "After the Trail",
+    "description": "Sun-tired faces, salty air, and core memories locked in with the MTE 2k24 crew right after wrapping up our Sundarban adventure.",
+    "image": "https://i.imgur.com/anfJPx8.jpeg",
     "pinned": false
   }
 ];
