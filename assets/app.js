@@ -31,7 +31,7 @@ function rollToHex(roll) {
 
 function fastImg(url, suffix) {
   if (!url) return "";
-  return url.replace(/(https:\/\/i\.imgur\.com\/[a-zA-Z0-9]{5,8})(\.(?:jpe?g|png|webp))$/i, "$1" + (suffix || "l") + "$2");
+  return url.replace(/(https:\/\/i\.imgur\.com\/[a-zA-Z0-9]{5,8})\.(?:jpe?g|png|webp)$/i, "$1" + (suffix || "l") + ".webp");
 }
 
 const ACCENT_MAP = {
@@ -92,10 +92,10 @@ function renderHome() {
           <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">${h.subtitle}</p>
           <div class="flex flex-wrap gap-3 pt-2">
             <button type="button" data-nav="squad" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyber to-emeraldPulse text-void font-semibold text-sm hover:opacity-90 transition shadow-[0_0_24px_rgba(0,245,212,0.3)]">
-              <i data-lucide="users" class="w-4 h-4"></i> Explore Mates of MTE (30)
+              <i data-lucide="users" class="w-4 h-4"></i> Meet the 30 Mates
             </button>
             <button type="button" data-nav="sys-log" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-violet text-white font-semibold text-sm transition">
-              <i data-lucide="terminal" class="w-4 h-4 text-violet"></i> Inspect SYS_LOG
+              <i data-lucide="terminal" class="w-4 h-4 text-violet"></i> CR & ACR Ledger
             </button>
             <button type="button" data-nav="campus" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber text-slate-200 font-semibold text-sm transition">
               <i data-lucide="camera" class="w-4 h-4 text-cyber"></i> Campus Events
@@ -144,7 +144,7 @@ function renderHome() {
       <div class="grid md:grid-cols-2 gap-6">
         ${h.memories.map(m => `
           <article class="glass-card glass-card-hover rounded-2xl overflow-hidden transition duration-300 flex flex-col">
-            <div class="relative aspect-video overflow-hidden bg-slate-950">
+            <div class="relative aspect-video overflow-hidden skeleton-shimmer">
               <img src="${fastImg(m.image, 'h')}" data-full="${m.image}" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" alt="${m.heading}" class="w-full h-full object-cover opacity-0 transition duration-500 hover:scale-105" onload="this.classList.remove('opacity-0')" onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full;}else{this.classList.remove('opacity-0');}" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#05070E] via-transparent to-transparent"></div>
               <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-void/80 backdrop-blur border border-cyber/40 text-[11px] font-mono text-cyber">${m.tag}</span>
@@ -189,6 +189,82 @@ function renderHome() {
         }).join("")}
       </div>
     </section>
+
+    ${h.termStatus ? `
+    <section class="py-6 animate-fadeIn">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyber/25 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono text-cyber uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emeraldPulse animate-pulse"></span>
+              <span>ACADEMIC_TERM_STATUS</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">${h.termStatus.currentTerm}</h2>
+            <p class="text-sm text-slate-300 mt-1">${h.termStatus.focus}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="px-3 py-1.5 rounded-xl bg-emeraldPulse/15 border border-emeraldPulse/35 text-emeraldPulse text-xs font-mono font-semibold">${h.termStatus.statusLabel}</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-cyber text-xs font-mono">${h.termStatus.termCode}</span>
+          </div>
+        </div>
+        ${h.termStatus.courses && h.termStatus.courses.length ? `
+        <div class="flex flex-wrap gap-2">
+          ${h.termStatus.courses.map(c => `
+            <span class="px-3 py-1.5 rounded-xl bg-slate-950/75 border border-slate-800/90 text-xs text-slate-200 font-medium">${c}</span>
+          `).join("")}
+        </div>
+        ` : ""}
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-mono text-slate-400">
+            <span>B.Sc. in Mechatronics Engineering Journey</span>
+            <span class="text-cyber font-semibold">${h.termStatus.progressPct}% Complete</span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-slate-950 border border-slate-800 overflow-hidden p-0.5">
+            <div class="h-full rounded-full bg-gradient-to-r from-cyber via-violet to-emeraldPulse transition-all duration-700" style="width: ${h.termStatus.progressPct}%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    ` : ""}
+
+    ${(() => {
+      const pinned = SITE_DATA.campusEvents.filter(ev => ev.pinned);
+      const regular = SITE_DATA.campusEvents.filter(ev => !ev.pinned).reverse();
+      const preview = [...pinned, ...regular].slice(0, 3);
+      if (!preview.length) return "";
+      const cols = preview.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+      return `
+      <section class="py-8 space-y-6 animate-fadeIn">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono text-cyber uppercase tracking-wider">CAMPUS_FEED</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Latest Campus Moments</h2>
+          </div>
+          <button type="button" data-nav="campus" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber text-xs font-mono text-cyber transition self-start sm:self-auto">
+            <span>View all moments</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid ${cols} gap-6">
+          ${preview.map(ev => `
+            <article class="glass-card glass-card-hover rounded-2xl overflow-hidden transition duration-300 flex flex-col ${ev.pinned ? "border-cyber/40" : ""}">
+              <div class="relative aspect-video overflow-hidden skeleton-shimmer">
+                <img src="${fastImg(ev.image, 'h')}" data-full="${ev.image}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${ev.title}" class="w-full h-full object-cover opacity-0 transition duration-500 hover:scale-105" onload="this.classList.remove('opacity-0')" onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full;}else{this.classList.remove('opacity-0');}" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#05070E] via-transparent to-transparent"></div>
+                ${ev.pinned ? `<span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-void/85 backdrop-blur border border-cyber/45 text-[11px] font-mono text-cyber"><i data-lucide="pin" class="w-3 h-3"></i> PINNED</span>` : ""}
+              </div>
+              <div class="p-5 space-y-1.5">
+                <h3 class="font-display text-lg font-bold text-white">${ev.title}</h3>
+                <p class="text-sm text-slate-300 leading-relaxed line-clamp-2">${ev.description}</p>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+      `;
+    })()}
+
+
   `;
 }
 
@@ -414,7 +490,7 @@ function renderCampus() {
       <div class="grid md:grid-cols-2 gap-6">
         ${orderedEvents.map(ev => `
           <article class="glass-card glass-card-hover rounded-2xl overflow-hidden transition duration-300 flex flex-col ${ev.pinned ? "border-cyber/40 shadow-[0_0_24px_rgba(0,245,212,0.12)]" : ""}">
-            <div class="relative aspect-video overflow-hidden bg-slate-950">
+            <div class="relative aspect-video overflow-hidden skeleton-shimmer">
               <img src="${fastImg(ev.image, 'h')}" data-full="${ev.image}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${ev.title}" class="w-full h-full object-cover opacity-0 transition duration-500 hover:scale-105" onload="this.classList.remove('opacity-0')" onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full;}else{this.classList.remove('opacity-0');}" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#05070E] via-transparent to-transparent"></div>
               ${ev.pinned ? `<span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-void/85 backdrop-blur border border-cyber/45 text-[11px] font-mono text-cyber"><i data-lucide="pin" class="w-3 h-3"></i> PINNED</span>` : ""}
@@ -503,7 +579,7 @@ function openStudentModal(roll) {
         <h3 class="font-display text-xl font-bold text-white">${student.name}</h3>
         <span class="inline-block mt-1 text-[11px] font-mono px-2 py-0.5 rounded-full ${
           student.photoPresent ? "bg-emeraldPulse/15 text-emeraldPulse border border-emeraldPulse/30" : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-        }">${student.photoPresent ? "Photo Verified" : "Photo Placeholder"}</span>
+        }">${student.photoPresent ? "Photo Verified" : "Portrait Pending"}</span>
       </div>
     </div>
 
@@ -648,7 +724,10 @@ function bindDynamicEvents(isMultiPage) {
     el.addEventListener("click", () => openStudentModal(el.getAttribute("data-inspect-roll")));
   });
   document.querySelectorAll("[data-unlinked]").forEach(el => {
-    el.addEventListener("click", () => showToast(el.getAttribute("data-unlinked") + " profile not linked yet on original site"));
+    el.addEventListener("click", () => {
+      const val = el.getAttribute("data-unlinked");
+      showToast(val.includes("(") ? val : val + " profile not linked yet on original site");
+    });
   });
   const pingBtn = document.getElementById("ping-sector-btn");
   if (pingBtn) {

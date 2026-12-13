@@ -56,5 +56,23 @@ const HOME_DATA = {
         "Chilling with batchmates, endless adda, and making memories around the campus."
       ]
     }
-  ]
+  ],
+  "termStatus": {
+    "currentTerm": "2nd Year 2nd Term",
+    "termCode": "3 / 8 TERMS COMPLETED",
+    "progressPct": 37.5,
+    "focus": "Currently studying core Mechatronics theory & sessional courses:",
+    "statusLabel": "STUDYING",
+    "courses": [
+      "Complex Variables and Harmonic Analysis",
+      "Signals and Linear Systems",
+      "Thermodynamics and Heat Transfer",
+      "Sessional on Thermodynamics and Heat Transfer",
+      "Electro-Mechanical Systems",
+      "Sessional on Electro-Mechanical Systems",
+      "Control Systems",
+      "Sessional on Control Systems",
+      "Modeling and Simulation"
+    ]
+  }
 };

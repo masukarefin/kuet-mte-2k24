@@ -12,6 +12,14 @@
 // }
 // ============================================================================
 
+// Optional: Paste raw JSON URLs below (e.g. GitHub Gist or JSON endpoint) to update
+// Campus, SYS_LOG, or Mates live without rebuilding or redeploying!
+const REMOTE_DATA_URLS = {
+  campus: "",
+  sysLog: "",
+  mates: ""
+};
+
 const CAMPUS_EVENTS = [
   {
     "title": "Where It All Began",

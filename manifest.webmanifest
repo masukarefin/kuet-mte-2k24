@@ -1,0 +1,16 @@
+{
+  "name": "KUET MTE 2k24",
+  "short_name": "MTE 2k24",
+  "description": "Official student-run hub for KUET Mechatronics Engineering (2k24)",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#05070E",
+  "theme_color": "#00F5D4",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2305070E'/%3E%3Crect x='6' y='6' width='180' height='180' rx='36' fill='none' stroke='%2300F5D4' stroke-width='8'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' fill='%2300F5D4' font-family='monospace' font-weight='bold' font-size='58'%3EMTE%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
