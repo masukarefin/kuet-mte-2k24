@@ -2,10 +2,12 @@
 
 Fast, multi-page student portal for **KUET Mechatronics Engineering (2k24)**—ready for **GitHub + Vercel**.
 
-## Easy Content Editing (`assets/data.js`)
-- **Add Campus Event Images**: Add a `{ title, description, image }` object to `CAMPUS_EVENTS` in `assets/data.js`.
-- **Add SYS_LOG Entries**: Add a `{ name, roll, role, start, end }` object to `SYS_LOG_ENTRIES` in `assets/data.js`.
-- **Update Student Info**: Edit `STUDENTS` in `assets/data.js`.
+## Easy Content Editing (Separate Files per Section)
+- **`assets/campus-data.js`**: Add new `{ title, description, image, pinned }` objects to the **bottom** of `CAMPUS_EVENTS` (the last-added post shows **first**). Set `pinned: true` on 1–2 posts to keep them pinned at the top.
+- **`assets/mates-data.js`**: Edit student names, rolls, Imgur photos, Facebook links, or emails in `STUDENTS`.
+- **`assets/sys-log-data.js`**: Add or update CR / ACR terms in `SYS_LOG_ENTRIES`.
+- **`assets/home-data.js`**: Edit Home page hero text, memory blocks, and core cards.
+- **`assets/soon-data.js`**: Edit the Coming Soon section text.
 
 ## Deploy to Vercel via GitHub
 ```bash

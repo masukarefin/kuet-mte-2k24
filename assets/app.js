@@ -1,3 +1,10 @@
+const SITE_DATA = {
+  home: typeof HOME_DATA !== "undefined" ? HOME_DATA : {},
+  students: typeof STUDENTS !== "undefined" ? STUDENTS : [],
+  sysLog: typeof SYS_LOG_ENTRIES !== "undefined" ? SYS_LOG_ENTRIES : [],
+  campusEvents: typeof CAMPUS_EVENTS !== "undefined" ? CAMPUS_EVENTS : [],
+  soon: typeof SOON_DATA !== "undefined" ? SOON_DATA : {}
+};
 
 const state = {
   route: "home",
@@ -386,20 +393,31 @@ function renderSysLog() {
 }
 
 function renderCampus() {
+  const pinnedEvents = SITE_DATA.campusEvents.filter(ev => ev.pinned);
+  const regularEvents = SITE_DATA.campusEvents.filter(ev => !ev.pinned).reverse();
+  const orderedEvents = [...pinnedEvents, ...regularEvents];
+
   return `
     <section class="space-y-6 animate-fadeIn">
-      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyber/30">
-        <span class="text-xs font-mono text-cyber uppercase tracking-widest">CAMPUS_GALLERY</span>
-        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Campus Events &amp; Moments</h1>
-        <p class="text-sm text-slate-400 mt-1.5">Snapshots and stories from around KUET with MTE 2k24.</p>
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-cyber/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-cyber uppercase tracking-widest">CAMPUS_GALLERY</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Campus Events &amp; Moments</h1>
+          <p class="text-sm text-slate-400 mt-1.5">Snapshots and stories from around KUET with MTE 2k24.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-950/70 border border-slate-800 px-3.5 py-2 rounded-xl self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emeraldPulse"></span>
+          <span>Latest First${pinnedEvents.length ? ` • ${pinnedEvents.length} Pinned` : ""}</span>
+        </div>
       </div>
 
       <div class="grid md:grid-cols-2 gap-6">
-        ${SITE_DATA.campusEvents.map(ev => `
-          <article class="glass-card glass-card-hover rounded-2xl overflow-hidden transition duration-300 flex flex-col">
+        ${orderedEvents.map(ev => `
+          <article class="glass-card glass-card-hover rounded-2xl overflow-hidden transition duration-300 flex flex-col ${ev.pinned ? "border-cyber/40 shadow-[0_0_24px_rgba(0,245,212,0.12)]" : ""}">
             <div class="relative aspect-video overflow-hidden bg-slate-950">
               <img src="${fastImg(ev.image, 'h')}" data-full="${ev.image}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${ev.title}" class="w-full h-full object-cover opacity-0 transition duration-500 hover:scale-105" onload="this.classList.remove('opacity-0')" onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full;}else{this.classList.remove('opacity-0');}" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#05070E] via-transparent to-transparent"></div>
+              ${ev.pinned ? `<span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-void/85 backdrop-blur border border-cyber/45 text-[11px] font-mono text-cyber"><i data-lucide="pin" class="w-3 h-3"></i> PINNED</span>` : ""}
             </div>
             <div class="p-6 space-y-2">
               <h2 class="font-display text-xl font-bold text-white">${ev.title}</h2>
@@ -644,11 +662,23 @@ function bindDynamicEvents(isMultiPage) {
       renderCurrentView(isMultiPage);
     });
   }
-  if (!isMultiPage) {
-    document.querySelectorAll("[data-nav]").forEach(el => {
-      el.addEventListener("click", () => navigateTo(el.getAttribute("data-nav")));
+  const ROUTE_URLS = {
+    home: "index.html",
+    squad: "squad.html",
+    "sys-log": "sys-log.html",
+    campus: "campus.html",
+    soon: "soon.html"
+  };
+  document.querySelectorAll("[data-nav]").forEach(el => {
+    el.addEventListener("click", () => {
+      const target = el.getAttribute("data-nav");
+      if (!isMultiPage) {
+        navigateTo(target);
+      } else if (ROUTE_URLS[target]) {
+        window.location.href = ROUTE_URLS[target];
+      }
     });
-  }
+  });
 }
 
 function renderCurrentView() {
