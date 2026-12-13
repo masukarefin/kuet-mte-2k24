@@ -95,7 +95,7 @@ function renderHome() {
               <i data-lucide="users" class="w-4 h-4"></i> Meet the 30 Mates
             </button>
             <button type="button" data-nav="sys-log" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-violet text-white font-semibold text-sm transition">
-              <i data-lucide="terminal" class="w-4 h-4 text-violet"></i> CR & ACR Ledger
+              <i data-lucide="terminal" class="w-4 h-4 text-violet"></i> SYS_LOG
             </button>
             <button type="button" data-nav="campus" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber text-slate-200 font-semibold text-sm transition">
               <i data-lucide="camera" class="w-4 h-4 text-cyber"></i> Campus Events
