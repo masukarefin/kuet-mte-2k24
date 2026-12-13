@@ -34,6 +34,12 @@ const CAMPUS_EVENTS = [
     "pinned": true
   },
   {
+  "title": "Calibration 2.0",
+  "description": "Captured right after the successful completion of Calibration 2.0, organized by the Department of Mechatronics Engineering, KUET.",
+  "image": "https://i.imgur.com/yMstXHA.jpeg",
+  "pinned": false
+},
+  {
     "title": "Colors of KUET Day",
     "description": "Late-night paint splatters, chaotic teamwork, and bringing the campus roads to life with vibrant alpona for KUET University Day 2026.",
     "image": "https://i.imgur.com/H2ljoxg.jpeg",
