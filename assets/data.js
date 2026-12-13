@@ -14,6 +14,11 @@ const CAMPUS_EVENTS = [
     "title": "Everyday Campus Life",
     "description": "Rushing to 8:00 AM lectures, surviving CTs and term finals, and endless adda sessions with batchmates around campus.",
     "image": "https://i.imgur.com/851CXEk.jpeg"
+  },
+  {
+    "title": "Yarro MTE 2k24 Edition",
+    "description": "Rushing to Sundarban endless adda sessions with batchmates around campus.",
+    "image": "https://i.imgur.com/WPUj6jh.jpeg"
   }
 ];
 // Example to add a new Campus event:
