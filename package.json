@@ -5,5 +5,8 @@
   "description": "KUET MTE 2k24 Student Portal",
   "scripts": {
     "dev": "npx serve ."
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
